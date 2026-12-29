@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const features = [
-  ["📊", "Live Chart Rooms", "Synchronized chart sharing — coming next."],
+  ["📊", "Live Chart Rooms", "Synchronize demo chart drawings and markers with your team."],
   ["👥", "Multiple Teams", "Student એકસાથે અનેક Educators ની Teams join કરી શકે."],
   ["🎓", "Educator Workspace", "Educator પોતાની trading team બનાવી શકે."],
   ["👤", "Student Accounts", "એક account વડે તમારી બધી teams મેનેજ કરો."]
@@ -15,8 +15,8 @@ export default function Home() {
     <section className="hero">
       <div className="eyebrow">TRADING COMMUNITY PLATFORM</div>
       <h1>Learn. Trade.<br/><span>Stay in Sync.</span></h1>
-      <p>તમારા પસંદગીના Trading Educators સાથે જોડાઓ, તમારી Teams એક જ જગ્યાએ મેનેજ કરો. Live charts આગળ ઉમેરાશે.</p>
-      <div className="actions"><Link className="btn" href="/signup">Create free account →</Link><Link className="btn ghost" href="/login">Login</Link></div>
+      <p>તમારા પસંદગીના Trading Educators સાથે જોડાઓ, તમારી Teams એક જ જગ્યાએ મેનેજ કરો. Demo chart rooms સાથે practice કરો.</p>
+      <div className="actions"><Link className="btn" href="/signup">Create free account →</Link><Link className="btn ghost" href="/chart-demo">Preview chart</Link><Link className="btn ghost" href="/login">Login</Link></div>
       <div className="heroNote">Multiple Educator Teams · Student & Educator Accounts</div>
     </section>
     <section className="features">

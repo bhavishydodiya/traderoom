@@ -88,6 +88,7 @@ export default function Dashboard() {
     <div className="teamMark">{team.name.trim().slice(0,2).toUpperCase()}</div>
     <div className="teamInfo"><h3>{team.name}</h3><p>{team.description || "Trading education team"}</p>
     {educator ? <small>{members.filter(member=>member.team_id===team.id).length} students joined</small> : isJoined ? <small className="joinedText">Joined</small> : null}</div>
+    {isJoined && <Link className="btn small" href={"/room/"+team.id}>{educator?"Open chart":"View chart"}</Link>}
     {!educator && <button type="button" className={"btn small" + (isJoined ? " ghost" : "")} disabled={!!busy} onClick={()=>changeTeam(team,!isJoined)}>{busy===team.id?"Please wait…":isJoined?"Leave":"Join team"}</button>}
   </article>;
 
@@ -113,7 +114,7 @@ export default function Dashboard() {
           {available.length ? available.map(team=>card(team,false)): <div className="emptyTeam">અત્યારે join કરવા માટે બીજી teams ઉપલબ્ધ નથી.</div>}
         </section>}
       </div>
-      <section className="accountBox"><b>Live Chart Room</b><p>Chart synchronization આગળના તબક્કામાં ઉમેરાશે.</p></section>
+      <section className="accountBox"><b>Live Chart Room</b><p>તમારી Team નું chart ખોલો. Demo candles અને drawings Team members વચ્ચે sync થાય છે.</p></section>
     </section>
   </main>;
 }
