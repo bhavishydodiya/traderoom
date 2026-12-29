@@ -1,49 +1,13 @@
-# TradeRoom — Vercel starter
+# TradeRoom — Core MVP
 
-Gujarati-first Next.js starter with:
-- Landing page
-- Supabase email/password signup and login
-- Student/Educator role selection
-- Authenticated dashboard
-- Initial PostgreSQL schema with 3-day trial fields and multiple-team membership model
+Gujarati-first Next.js trading education platform. Current scope: email/password accounts, role selection at signup, educator-created teams, and students joining multiple teams. Live interactive chart synchronization is the next milestone. Free trial, paid memberships, payments and course promotion are deferred.
 
-## 1. Requirements
-- Node.js 20+
-- A Supabase project
-- GitHub account (for the easiest Vercel deployment)
-- Vercel account
+## Setup
+1. Create a Supabase project. Apply `supabase/schema.sql` once to a new project.
+2. Use the project's API URL and publishable key as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Never include a secret/service-role key in browser code or Git.
+3. In Supabase Authentication → URL Configuration set the Site URL to the deployed website, and add the corresponding redirect URL.
+4. Run `npm install` then `npm run dev` with the values in `.env.local` for local development.
+5. On Vercel set the two public environment variables for production before deploying.
 
-## 2. Configure Supabase
-1. Create a project at https://supabase.com
-2. In Project Settings → API, copy the Project URL and anon/public key.
-3. In Authentication → URL Configuration, set Site URL to your eventual Vercel URL.
-4. For local development, add `http://localhost:3000` to Redirect URLs.
-5. Open SQL Editor and run `supabase/schema.sql`.
-
-## 3. Run locally
-```bash
-npm install
-cp .env.example .env.local
-# Fill in NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
-npm run dev
-```
-Open http://localhost:3000.
-
-## 4. Deploy to Vercel
-1. Push this folder to a new GitHub repository.
-2. In Vercel choose Add New → Project and import that repository.
-3. Add these Environment Variables in Vercel:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Deploy. Vercel assigns a `*.vercel.app` URL.
-5. Add that URL to Supabase Authentication → URL Configuration (Site URL and Redirect URLs).
-
-## Important production work still required
-This is a deployable starter, not a finished trading platform. Before public launch:
-- Add server-side profile creation and trusted role assignment. Never trust signup metadata as authorization.
-- Add strict RLS policies and server-side membership/trial creation. Enforce one 3-day trial per student per team on the server.
-- Add payment gateway integration with verified webhooks and an auditable ledger. Commission policy is 10% platform / 90% educator before separately assessed fees and taxes, subject to legal/provider review.
-- Add real market-data licensing and a permitted charting library.
-- Implement authenticated WebSocket chart events, replay/reconnect, educator permissions and view-only student controls.
-- Add educator KYC, payout controls, audit logs, abuse prevention, privacy policy and India legal/compliance review.
-- Do not use this starter to issue or auto-execute trading orders.
+## Security model
+Account type is a self-selected student/educator role at signup, stored by a restricted trigger in a protected profiles table. Subsequent metadata edits cannot change authorization. RLS permits educators to create only their own teams, students to join and leave only as themselves, and educators to read only their own team's member records. Users can read only their own profile. Team directory is visible to signed-in users. No payment, trial, trading recommendation or order execution features are implemented. Production educator verification, abuse prevention, email delivery, financial compliance and chart market-data rights require further work.
