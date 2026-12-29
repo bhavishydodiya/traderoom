@@ -1,0 +1,27 @@
+import Link from "next/link";
+
+const features = [
+  ["📊", "Live Chart Rooms", "Educator ના chart updates અને BUY/SELL annotations એક જગ્યાએ."],
+  ["👥", "Multiple Teams", "Student એકસાથે અનેક Educators ની Teams join કરી શકે."],
+  ["⏱️", "3-Day Free Trial", "દરેક Educator માટે અલગ 3 દિવસનું trial."],
+  ["💳", "Memberships", "Paid membership અને પારદર્શક 10% platform commission."]
+];
+
+export default function Home() {
+  return <main className="shell">
+    <nav className="nav"><Link className="brand" href="/"> <span className="logo">T</span> TradeRoom</Link>
+      <div className="navlinks"><Link href="/login">Login</Link><Link className="btn small" href="/signup">Get Started</Link></div>
+    </nav>
+    <section className="hero">
+      <div className="eyebrow">TRADING COMMUNITY PLATFORM</div>
+      <h1>Learn. Trade.<br/><span>Stay in Sync.</span></h1>
+      <p>તમારા પસંદગીના Trading Educators સાથે જોડાઓ, live chart rooms જુઓ અને તમારી Teams એક જ જગ્યાએ મેનેજ કરો.</p>
+      <div className="actions"><Link className="btn" href="/signup">Create free account →</Link><Link className="btn ghost" href="/login">Login</Link></div>
+      <div className="heroNote">3 દિવસનું Free Trial · Multiple Educator Teams · Student & Educator Accounts</div>
+    </section>
+    <section className="features">
+      {features.map(([icon,title,desc]) => <article className="feature" key={title}><div className="featureIcon">{icon}</div><h3>{title}</h3><p>{desc}</p></article>)}
+    </section>
+    <footer>© {new Date().getFullYear()} TradeRoom. Trading involves risk. This platform does not execute trades.</footer>
+  </main>;
+}
